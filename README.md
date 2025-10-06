@@ -85,4 +85,3 @@ Ensure the car is powered, and you have SSH access to the Jetson Xavier NX.
 * Noah Picarelli-Kombert
 * Paul Case
 * Varsha Iyer Rajkumar 
-"# avoidant-f1car" 
