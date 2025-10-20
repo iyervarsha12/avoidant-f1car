@@ -1,11 +1,13 @@
 # F1TENTH Racecar: Simulation and Physical Car
 This repository contains code for both the F1TENTH simulation environment and the physical F1TENTH racecar, using the MIT BWSI Racecar API (```racecar_core```) for control and sensor interaction.
+The idea is to use PID control to avoid the walls and map out a central path avoiding the walls that can be seen around the car. Developed in both simulation and on Jetson Xavier NX.
+Done as a project for CS654 in Boston University with other group members. 
 
 <img src="assets/car_image.png" alt="Racecar Demo" width="250" height="300"/>
 
 ## Overview
 * Simulation Code: Implements wall-following using a 360 degree LiDAR in a controlled environment
-* Physical Car Code: Adapts the simulation logic for a 270 degree LiDAR on the NVIDIA Jetson Xavier NX
+* Physical Car Code: Adapts the simulation logic for a 270 degree LiDAR on the NVIDIA Jetson Xavier NX. Take in input from LIDAR, process it, and use that to figure out PID control. Assert the PID control on the car's movement. 
 
 ## Installation
 1. Clone the installer (requires Python 3.9 or lower):
@@ -67,11 +69,8 @@ python3 car.py
 ```
 Ensure the car is powered, and you have SSH access to the Jetson Xavier NX.
 
-## Experience and Challenges
-### Experience:
-* Developed in both simulation and on Jetson Xavier NX
 
-### Challenges and Solutions:
+## Challenges and Solutions:
 * LiDAR Field of View: Mapped 270 degree sensor data into a 360 degree view by padding blind spots
 * Zero-degree Alignment: Determnined readings and added a steering bias offset (```+0.2```).
 * Noise Reduction: Reduced sector width to 30 degrees and applied median filtering
@@ -80,8 +79,3 @@ Ensure the car is powered, and you have SSH access to the Jetson Xavier NX.
 * Racecar API Docs: [racecar_core · MIT BWSI](https://mitll-racecar.readthedocs.io/en/latest/racecar_core.html)
 * Installation Guide: [Part 1/2 from MIT BWSI Autonomous RACECAR](docs/BWSI%20Racecar%20Installation%20Guide%20Part%201.pdf)
 
-## Collaborators
-* Alessandra Lanz
-* Noah Picarelli-Kombert
-* Paul Case
-* Varsha Iyer Rajkumar 
